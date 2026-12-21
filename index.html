@@ -89,6 +89,10 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; trans
       <p class="hint">Никому не рассказывай. Эта ссылка только для тебя.</p>
     </div>
   </div>
+  <div id="old" hidden>
+    <h1>Ссылка устарела</h1>
+    <p>Жеребьёвку провели заново. Попроси у организатора новую ссылку.</p>
+  </div>
   <div id="bad" hidden>
     <h1>Ссылка не работает</h1>
     <p>Похоже, ссылка скопировалась не полностью. Попроси её ещё раз.</p>
@@ -108,6 +112,7 @@ button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; trans
   var data = null;
   try { data = decode(location.hash.slice(1)); } catch (e) {}
   if (!data || !data.g || !data.r) { document.getElementById("bad").hidden = false; return; }
+  if (data.v !== 2) { document.getElementById("old").hidden = false; return; }
   document.getElementById("hello").textContent = "Привет, " + data.g + "!";
   document.getElementById("ok").hidden = false;
   document.getElementById("reveal").addEventListener("click", function () {
